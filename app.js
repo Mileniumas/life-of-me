@@ -589,6 +589,7 @@ const WICON = {
 };
 const amount = (e) => `${e.sets} × ${e.reps || e.time}`;
 const shortRange = (b) => `${fmt(parseKey(b.start), { day: 'numeric', month: 'short' })} – ${fmt(parseKey(b.end), { day: 'numeric', month: 'short' })}`;
+const restartLabel = (b) => (b.restart || String(b.level || '').toLowerCase() === 'beginner') ? 'Beginner restart' : '';
 
 function viewWorkouts(app, blockId) {
   const b = (blockId && blockById(blockId)) || defaultBlock();
@@ -608,7 +609,7 @@ function viewWorkouts(app, blockId) {
     ${switcher}
     <section class="wk-summary card glass">
       <div class="ring" style="--p:${pct}"><span><b>${done}</b>/${total}</span></div>
-      <div class="wk-sum-txt"><span class="eyebrow">Block ${b.block}${b === def ? ' · Current' : ''}</span><b>${esc(b.title || 'Workout plan')}</b><small>${shortRange(b)} · ${total} sessions</small>
+      <div class="wk-sum-txt"><span class="eyebrow">Block ${b.block}${b === def ? ' · Current' : ''}${restartLabel(b) ? ' · ' + restartLabel(b) : ''}</span><b>${esc(b.title || 'Workout plan')}</b><small>${shortRange(b)} · ${total} sessions</small>
         <div class="wk-equip">${(b.equipment || []).map((q) => `<span class="tag">${esc(q[0].toUpperCase() + q.slice(1))}</span>`).join('')}</div></div>
     </section>
     ${trophyEntryCard()}
@@ -694,7 +695,7 @@ function viewWorkout(app, blockId, day) {
   const restLine = S.circuit ? `${S.rounds} rounds · ${S.moveRest} sec between moves · ${fmtDur(S.roundRest)} between rounds${S.minRounds < S.rounds ? ` · ${S.minRounds} rounds is fine too` : ''}` : esc(w.rest);
   app.innerHTML = `<div class="view wk-detail" style="${wkStyle(w)}">
     <div class="entry-top"><button class="icon-btn glass" data-act="back" aria-label="Back">${ICON.back}</button><span class="wk-pill pill-${st.id}">${st.id === 'done' ? WICON.check : ''}${esc(st.label)}</span></div>
-    <div class="wk-hero"><div class="eyebrow">${BLOCKS.length > 1 ? `Block ${b.block} · ` : ''}Workout ${w.day} · ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+    <div class="wk-hero"><div class="eyebrow">${BLOCKS.length > 1 ? `Block ${b.block} · ` : ''}${restartLabel(b) ? `${restartLabel(b)} · ` : ''}Workout ${w.day} · ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       <h1 class="h-display"><span>${esc(w.theme)}</span></h1>
       <div class="stats"><span class="chip glass">${WICON.clock}${esc(w.duration)}</span><span class="chip glass">${WICON.loop}${esc(w.format)}</span></div>
       <div class="wk-progress"><div class="wk-bar big"><i></i></div><span class="wk-count"></span></div>
