@@ -589,7 +589,7 @@ const WICON = {
 };
 const amount = (e) => `${e.sets} × ${e.reps || e.time}`;
 const shortRange = (b) => `${fmt(parseKey(b.start), { day: 'numeric', month: 'short' })} – ${fmt(parseKey(b.end), { day: 'numeric', month: 'short' })}`;
-const restartLabel = (b) => (b.restart || String(b.level || '').toLowerCase() === 'beginner') ? 'Beginner restart' : '';
+const restartLabel = (b) => b.restart ? 'Beginner restart' : '';
 
 function viewWorkouts(app, blockId) {
   const b = (blockId && blockById(blockId)) || defaultBlock();
